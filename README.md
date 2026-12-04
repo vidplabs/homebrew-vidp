@@ -32,16 +32,29 @@ instead of placing an app that cannot launch.
 
 ## Updating
 
+Use **Vidp → Check for Updates…** for either a Homebrew or direct-download
+installation. Vidp v0.18.3 uses the built-in updater it shipped with. Newer
+builds that include Sparkle use the same menu command. Sparkle checks the
+signature on the update before installing it. Follow the prompts to install
+and relaunch.
+
+If you prefer Homebrew, refresh the tap and check its version before explicitly
+upgrading or reinstalling, especially after an in-app update:
+
 ```sh
-brew update && brew upgrade vidp
+brew update
+brew info --cask vidp
 ```
 
-vidp also updates itself via **Check for Updates**. Both routes install the same
-build. Homebrew keeps its own record of the installed version, so that record
-can fall out of step with an in-app update. `brew reinstall --cask vidp`
-re-points it at the tap's version — which rolls the app back if the tap hasn't
-published that version yet, so check `brew info --cask vidp` first if you just
-updated in-app.
+For an upgrade, proceed only if the tap offers a newer version than **Vidp →
+About Vidp** shows. For a reinstall, use the same or a newer version to avoid
+replacing Vidp with an older build.
+
+Once the tap marks Vidp as self-updating, [Homebrew can compare the installed
+app's version](https://docs.brew.sh/FAQ#how-does-brew-upgrade-handle-apps-that-update-themselves) without
+reinstalling a current copy. If Homebrew skips the cask, use **Check for
+Updates…** or explicitly name it with `brew upgrade --cask vidp` after checking
+the tap version.
 
 macOS asks for permission the first time you open a video from **Desktop**,
 **Documents** or **Downloads**. Choose **Allow**, or playback will silently sit
