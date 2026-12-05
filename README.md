@@ -23,12 +23,12 @@ FFmpeg, so it runs standalone.
 
 ## Requirements
 
-macOS 26 or newer. Releases are **arm64 only** and about **25 MB**, since libmpv
-and FFmpeg ship inside the bundle. Intel users should build from source instead.
+The current cask requires **macOS 15 (Sequoia) or newer** and **Apple Silicon**.
+Vidp is about **25 MB**, since libmpv and FFmpeg ship inside the bundle. Intel
+users should build from source instead.
 
-The cask declares `depends_on macos: :tahoe` to match the binary's
-`LSMinimumSystemVersion`, so Homebrew refuses the install on an older macOS
-instead of placing an app that cannot launch.
+The cask's minimum matches the packaged app. For older versions, refer to the
+requirements of that build; a Tahoe-only bundle still requires macOS 26.
 
 ## Updating
 
