@@ -23,12 +23,19 @@ FFmpeg, so it runs standalone.
 
 ## Requirements
 
-The current cask requires **macOS 15 (Sequoia) or newer** and **Apple Silicon**.
-Vidp is about **25 MB**, since libmpv and FFmpeg ship inside the bundle. Intel
-users should build from source instead.
+The Vidp cask requires **Apple Silicon**. Intel users can build from source on
+macOS 15 or later.
 
-The cask's minimum matches the packaged app. For older versions, refer to the
-requirements of that build; a Tahoe-only bundle still requires macOS 26.
+The minimum macOS version depends on which build the tap offers:
+
+| Vidp cask version | Minimum macOS |
+| --- | --- |
+| 0.19.1 | macOS 26 (Tahoe) |
+| 0.20.0 | macOS 15 (Sequoia), once this version is available in the tap |
+
+Run `brew update` and then `brew info --cask vidp` to check the version your
+tap offers. On macOS 15, wait until it offers the compatible cask before
+installing or upgrading. The app bundles libmpv and FFmpeg.
 
 ## Updating
 
