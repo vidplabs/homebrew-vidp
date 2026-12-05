@@ -16,7 +16,8 @@ cask "vidp" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
+  # Older Homebrew matches bare macOS symbols exactly.
+  depends_on macos: (MacOSRequirement.respond_to?(:parse) ? :sequoia : ">= :sequoia")
 
   app "vidp.app"
 
