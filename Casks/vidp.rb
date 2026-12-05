@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "vidp" do
-  version "0.18.3"
-  sha256 "b0e0517e2b292bf52cbf406d951cc7f902efd1999efa2c982e4d22fb11125e57"
+  version "0.19.0"
+  sha256 "3829de295abead710b141e0c41f60b200fab6fc5659427dea0686111db19bacd"
 
   url "https://github.com/vidplabs/vidp/releases/download/v#{version}/vidp.app.zip"
   name "Vidp"
@@ -14,6 +14,7 @@ cask "vidp" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
