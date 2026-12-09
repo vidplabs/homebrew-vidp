@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "vidp" do
-  version "0.18.3"
-  sha256 "b0e0517e2b292bf52cbf406d951cc7f902efd1999efa2c982e4d22fb11125e57"
+  version "0.20.1"
+  sha256 "74f54479e391d8f9cc4c7d127d496041a8f61ec313f47edf9ff93a166e35779d"
 
   url "https://github.com/vidplabs/vidp/releases/download/v#{version}/vidp.app.zip"
   name "Vidp"
@@ -14,8 +14,10 @@ cask "vidp" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :arm64
-  depends_on macos: :tahoe
+  # Older Homebrew matches bare macOS symbols exactly.
+  depends_on macos: (MacOSRequirement.respond_to?(:parse) ? :sequoia : ">= :sequoia")
 
   app "vidp.app"
 
