@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "vidp" do
-  version "0.22.0"
-  sha256 "b6394c2cb26a0e2088b08ac34935fb2bfbd998013c983075459989633f22fe09"
+  version "0.23.0"
+  sha256 "8c47a63ca382d3f19d472c5b5725a8d10b9641ec279439cee77238e4104d7cef"
 
   url "https://github.com/vidplabs/vidp/releases/download/v#{version}/vidp.app.zip"
   name "Vidp"
